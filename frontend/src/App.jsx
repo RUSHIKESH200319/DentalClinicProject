@@ -1,5 +1,5 @@
 import axios from "axios";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Navbar from "./components/Navbar";
 
 function App() {
@@ -11,6 +11,9 @@ function App() {
     problem: "",
   });
 
+    const [bookingMessage, setBookingMessage] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -20,33 +23,67 @@ function App() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
+    setIsSubmitting(true);
     try {
       const response = await axios.post(
-        "http://localhost:5000/api/appointments/book",
+        "/api/book-appointment",
         formData
       );
 
-      alert(response.data.message);
+      setBookingMessage("Your appointment is booked");
+      setFormData({ name: "", email: "", phone: "", date: "", problem: "" });
+      setTimeout(() => setBookingMessage(""), 4000);
+      setIsSubmitting(false);
 
     } catch (error) {
-      alert("Error booking appointment");
+      setBookingMessage("Failed to book appointment. Try again.");
+      setTimeout(() => setBookingMessage(""), 4000);
+      setIsSubmitting(false);
     }
   };
+
+  useEffect(() => {
+    const els = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            // once visible, unobserve for performance
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    els.forEach((el) => obs.observe(el));
+    return () => obs.disconnect();
+  }, []);
   return (
-    <div>
+    <div style={{ scrollBehavior: "smooth" }}>
       <Navbar />
 
       <div
         style={{
-          height: "90vh",
-          backgroundColor: "#ecfeff",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          alignItems: "center",
+          position: "fixed",
+          top: 20,
+          left: "50%",
+          transform: `translate(-50%, ${bookingMessage ? "0" : "-20px"})`,
+          opacity: bookingMessage ? 1 : 0,
+          transition: "all 260ms ease",
+          backgroundColor: "#059669",
+          color: "white",
+          padding: "12px 20px",
+          borderRadius: 8,
+          boxShadow: "0 6px 20px rgba(0,0,0,0.12)",
+          zIndex: 1200,
+          pointerEvents: bookingMessage ? "auto" : "none",
         }}
       >
+        {bookingMessage}
+      </div>
+
+      <div id="home" className="section reveal" style={{height: "90vh", backgroundColor: "#ecfeff", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center"}}>
         <h1
           style={{
             fontSize: "60px",
@@ -66,209 +103,78 @@ function App() {
           Modern Dental Care for a Healthy Smile
         </p>
 
-        <button
+        <button className="luxury-btn" style={{ marginTop: "30px" }}>Book Appointment</button>
+      </div>
+
+      {/* About Section */}
+      <div id="about" className="section reveal" style={{padding: "80px 20px", backgroundColor: "#f8fafc", textAlign: "center"}}>
+        <h2
           style={{
-            marginTop: "30px",
-            padding: "15px 30px",
-            backgroundColor: "#06b6d4",
-            color: "white",
-            border: "none",
-            borderRadius: "10px",
-            cursor: "pointer",
-            fontSize: "18px",
+            fontSize: "40px",
+            marginBottom: "30px",
+            color: "#0f172a",
           }}
         >
-          Book Appointment
-        </button>
+          About SmileCare
+        </h2>
+
+        <p
+          style={{
+            maxWidth: "800px",
+            margin: "auto",
+            fontSize: "20px",
+            color: "#475569",
+            lineHeight: "1.8",
+          }}
+        >
+          SmileCare Dental Clinic delivers advanced, compassionate dental care
+          with a focus on comfort, hygiene, and modern treatments. Our team of
+          specialists is dedicated to helping you maintain a healthy, beautiful
+          smile.
+        </p>
       </div>
+
             {/* Services Section */}
 
-      <div
-        style={{
-          padding: "80px 20px",
-          backgroundColor: "white",
-          textAlign: "center",
-        }}
-      >
-        <h2
-          style={{
-            fontSize: "40px",
-            marginBottom: "50px",
-            color: "#0f172a",
-          }}
-        >
-          Our Services
-        </h2>
-
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            gap: "30px",
-            flexWrap: "wrap",
-          }}
-        >
-
-          {/* Card 1 */}
-
-          <div
-            style={{
-              width: "300px",
-              padding: "30px",
-              backgroundColor: "#ecfeff",
-              borderRadius: "20px",
-            }}
-          >
-            <h3 style={{ fontSize: "28px" }}>
-              Teeth Whitening
-            </h3>
-
-            <p style={{ marginTop: "20px", color: "#475569" }}>
-              Professional whitening treatment for a brighter smile.
-            </p>
+      <div id="services" className="section reveal" style={{padding: "80px 20px", backgroundColor: "white", textAlign: "center"}}>
+        <h2 style={{ fontSize: "40px", marginBottom: "50px", color: "#0f172a" }}>Our Services</h2>
+        <div style={{ display: "flex", justifyContent: "center", gap: "30px", flexWrap: "wrap" }}>
+          <div className="card" style={{ width: "300px", padding: "30px", borderRadius: "20px" }}>
+            <h3 style={{ fontSize: "28px" }}>Teeth Whitening</h3>
+            <p style={{ marginTop: "20px", color: "#475569" }}>Professional whitening treatment for a brighter smile.</p>
           </div>
 
-          {/* Card 2 */}
-
-          <div
-            style={{
-              width: "300px",
-              padding: "30px",
-              backgroundColor: "#ecfeff",
-              borderRadius: "20px",
-            }}
-          >
-            <h3 style={{ fontSize: "28px" }}>
-              Dental Implants
-            </h3>
-
-            <p style={{ marginTop: "20px", color: "#475569" }}>
-              Advanced implant solutions with modern technology.
-            </p>
+          <div className="card" style={{ width: "300px", padding: "30px", borderRadius: "20px" }}>
+            <h3 style={{ fontSize: "28px" }}>Dental Implants</h3>
+            <p style={{ marginTop: "20px", color: "#475569" }}>Advanced implant solutions with modern technology.</p>
           </div>
 
-          {/* Card 3 */}
-
-          <div
-            style={{
-              width: "300px",
-              padding: "30px",
-              backgroundColor: "#ecfeff",
-              borderRadius: "20px",
-            }}
-          >
-            <h3 style={{ fontSize: "28px" }}>
-              Root Canal
-            </h3>
-
-            <p style={{ marginTop: "20px", color: "#475569" }}>
-              Pain-free root canal treatment by experts.
-            </p>
+          <div className="card" style={{ width: "300px", padding: "30px", borderRadius: "20px" }}>
+            <h3 style={{ fontSize: "28px" }}>Root Canal</h3>
+            <p style={{ marginTop: "20px", color: "#475569" }}>Pain-free root canal treatment by experts.</p>
           </div>
-
         </div>
       </div>
-            {/* Doctors Section */}
 
-      <div
-        style={{
-          padding: "80px 20px",
-          backgroundColor: "#f8fafc",
-          textAlign: "center",
-        }}
-      >
-        <h2
-          style={{
-            fontSize: "40px",
-            marginBottom: "50px",
-            color: "#0f172a",
-          }}
-        >
-          Meet Our Doctors
-        </h2>
-
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            gap: "30px",
-            flexWrap: "wrap",
-          }}
-        >
-
-          {/* Doctor 1 */}
-
-          <div
-            style={{
-              width: "280px",
-              backgroundColor: "white",
-              borderRadius: "20px",
-              padding: "20px",
-              boxShadow: "0 4px 10px rgba(0,0,0,0.1)",
-            }}
-          >
-            <img
-              src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d"
-              alt="Doctor"
-              style={{
-                width: "100%",
-                height: "300px",
-                objectFit: "cover",
-                borderRadius: "15px",
-              }}
-            />
-
-            <h3 style={{ marginTop: "20px", fontSize: "28px" }}>
-              Dr. Sarah Johnson
-            </h3>
-
-            <p style={{ color: "#475569", marginTop: "10px" }}>
-              Orthodontist Specialist
-            </p>
+      <div id="doctors" className="section reveal" style={{ padding: "80px 20px", backgroundColor: "#f8fafc", textAlign: "center" }}>
+        <h2 style={{ fontSize: "40px", marginBottom: "50px", color: "#0f172a" }}>Meet Our Doctors</h2>
+        <div style={{ display: "flex", justifyContent: "center", gap: "30px", flexWrap: "wrap" }}>
+          <div className="card" style={{ width: "280px", padding: "20px", borderRadius: "20px" }}>
+            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d" alt="Doctor" style={{ width: "100%", height: "300px", objectFit: "cover", borderRadius: "15px" }} />
+            <h3 style={{ marginTop: "20px", fontSize: "28px" }}>Dr. Sarah Johnson</h3>
+            <p style={{ color: "#475569", marginTop: "10px" }}>Orthodontist Specialist</p>
           </div>
 
-          {/* Doctor 2 */}
-
-          <div
-            style={{
-              width: "280px",
-              backgroundColor: "white",
-              borderRadius: "20px",
-              padding: "20px",
-              boxShadow: "0 4px 10px rgba(0,0,0,0.1)",
-            }}
-          >
-            <img
-              src="https://images.unsplash.com/photo-1594824476967-48c8b964273f"
-              alt="Doctor"
-              style={{
-                width: "100%",
-                height: "300px",
-                objectFit: "cover",
-                borderRadius: "15px",
-              }}
-            />
-
-            <h3 style={{ marginTop: "20px", fontSize: "28px" }}>
-              Dr. Michael Lee
-            </h3>
-
-            <p style={{ color: "#475569", marginTop: "10px" }}>
-              Dental Implant Expert
-            </p>
+          <div className="card" style={{ width: "280px", padding: "20px", borderRadius: "20px" }}>
+            <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f" alt="Doctor" style={{ width: "100%", height: "300px", objectFit: "cover", borderRadius: "15px" }} />
+            <h3 style={{ marginTop: "20px", fontSize: "28px" }}>Dr. Michael Lee</h3>
+            <p style={{ color: "#475569", marginTop: "10px" }}>Dental Implant Expert</p>
           </div>
-
         </div>
       </div>
             {/* Testimonials Section */}
 
-      <div
-        style={{
-          padding: "80px 20px",
-          backgroundColor: "white",
-          textAlign: "center",
-        }}
-      >
+      <div className="section reveal" style={{padding: "80px 20px", backgroundColor: "white", textAlign: "center"}}>
         <h2
           style={{
             fontSize: "40px",
@@ -297,6 +203,7 @@ function App() {
               padding: "30px",
               borderRadius: "20px",
             }}
+            className="card"
           >
             <p style={{ color: "#475569", fontSize: "18px" }}>
               “Amazing experience! The doctors were very professional and caring.”
@@ -316,6 +223,7 @@ function App() {
               padding: "30px",
               borderRadius: "20px",
             }}
+            className="card"
           >
             <p style={{ color: "#475569", fontSize: "18px" }}>
               “Best dental clinic I’ve visited. Very modern and hygienic.”
@@ -335,6 +243,7 @@ function App() {
               padding: "30px",
               borderRadius: "20px",
             }}
+            className="card"
           >
             <p style={{ color: "#475569", fontSize: "18px" }}>
               “Pain-free treatment and friendly staff. Highly recommended.”
@@ -349,14 +258,7 @@ function App() {
       </div>
             {/* Footer Section */}
 
-      <footer
-        style={{
-          backgroundColor: "#0f172a",
-          color: "white",
-          padding: "50px 20px",
-          textAlign: "center",
-        }}
-      >
+      <footer id="contact" className="reveal" style={{backgroundColor: "#0f172a", color: "white", padding: "50px 20px", textAlign: "center"}}>
         <h2 style={{ fontSize: "35px" }}>
           SmileCare Dental Clinic
         </h2>
@@ -389,13 +291,7 @@ function App() {
         </p>
               {/* Appointment Section */}
 
-      <div
-        style={{
-          padding: "80px 20px",
-          backgroundColor: "#ecfeff",
-          textAlign: "center",
-        }}
-      >
+      <div className="section reveal" style={{padding: "80px 20px", backgroundColor: "#ecfeff", textAlign: "center"}}>
         <h2
           style={{
             fontSize: "40px",
@@ -481,19 +377,8 @@ function App() {
   }}
 ></textarea>
 
-          <button
-            type="submit"
-            style={{
-              padding: "15px",
-              backgroundColor: "#06b6d4",
-              color: "white",
-              border: "none",
-              borderRadius: "10px",
-              fontSize: "18px",
-              cursor: "pointer",
-            }}
-          >
-            Book Appointment
+          <button type="submit" disabled={isSubmitting} className="luxury-btn" style={{ cursor: isSubmitting ? 'not-allowed' : 'pointer', opacity: isSubmitting ? 0.8 : 1 }}>
+            {isSubmitting ? "Booking..." : "Book Appointment"}
           </button>
 
         </form>

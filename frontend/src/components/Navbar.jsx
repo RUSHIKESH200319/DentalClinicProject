@@ -15,11 +15,11 @@ function Navbar() {
       </h1>
 
       <div style={{ display: "flex", gap: "20px" }}>
-        <a href="/">Home</a>
-        <a href="/about">About</a>
-        <a href="/services">Services</a>
-        <a href="/doctors">Doctors</a>
-        <a href="/contact">Contact</a>
+        <a href="#home" style={{ color: "white", textDecoration: "none" }}>Home</a>
+        <a href="#about" style={{ color: "white", textDecoration: "none" }}>About</a>
+        <a href="#services" style={{ color: "white", textDecoration: "none" }}>Services</a>
+        <a href="#doctors" style={{ color: "white", textDecoration: "none" }}>Doctors</a>
+        <a href="#contact" style={{ color: "white", textDecoration: "none" }}>Contact</a>
       </div>
     </nav>
   );

@@ -1,0 +1,72 @@
+:root{
+  --bg:#f7f3ec;
+  --panel:#ffffff;
+  --muted:#7b8794;
+  --accent:#c5a26e; /* gold */
+  --dark:#0b1320; /* deep navy */
+  --glass: rgba(255,255,255,0.7);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: linear-gradient(180deg, #fbfaf7 0%, #f3efe8 100%);
+  color:var(--dark);
+}
+
+h1,h2,h3{font-family: 'Playfair Display', serif; color:var(--dark);}
+
+.section{
+  padding:80px 20px;
+  max-width:1200px;
+  margin:0 auto;
+}
+
+/* Reveal on scroll */
+.reveal{
+  opacity:0;
+  transform:translateY(24px) scale(0.995);
+  transition: all 700ms cubic-bezier(.2,.9,.3,1);
+  will-change: opacity, transform;
+}
+.reveal.visible{
+  opacity:1;
+  transform:none;
+}
+
+/* Luxurious button */
+.luxury-btn{
+  background: linear-gradient(90deg, var(--accent), #e6c98b);
+  color: var(--dark);
+  padding:14px 28px;
+  border-radius:12px;
+  border:none;
+  font-weight:600;
+  box-shadow: 0 8px 30px rgba(6,11,16,0.12);
+  cursor:pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.luxury-btn:hover{transform: translateY(-3px); box-shadow:0 18px 40px rgba(6,11,16,0.16)}
+
+/* Cards */
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.8));
+  border-radius:18px;
+  padding:24px;
+  box-shadow: 0 10px 30px rgba(11,19,32,0.06);
+}
+
+/* Hero styling tweak */
+#home h1{font-size:56px; letter-spacing: -1px}
+#home p{font-size:20px; color:var(--muted)}
+
+/* Footer */
+footer{background:var(--dark); color:white; padding-bottom:120px}
+
+/* Appointment form */
+form input, form textarea{background:var(--panel); border:1px solid #e6e2d8}
+
+@media (max-width:720px){
+  #home h1{font-size:36px}
+}
